@@ -1,60 +1,73 @@
-# 🎉 Eventio – Find Events with Ease
+# Eventio – Find Events with Ease
 
-**Eventio** is a full-stack event discovery and management web application built using the **MERN stack (MongoDB, Express.js, React.js, Node.js)**. It allows users to find and register for events, while providing a secure platform for event hosts to upload and manage their events.
+**In simple words:** Eventio is a website where people can discover events happening around them and book tickets online — and where event organisers (hosts) can publish their events and sell those tickets. Think of it as a small BookMyShow/Eventbrite built from scratch.
 
+## The problem it solves
 
-## 🚀 Features
+College fests, workshops, meetups and local events are usually announced through posters and WhatsApp forwards. Finding an event, checking its details, and booking a seat means messaging organisers and paying informally — with no proper ticket, no record, and no easy way for organisers to track who is coming.
 
-### 👥 User Features
-- View upcoming events with event details.
-- Search and filter events.
-- Register/login securely (including Google authentication).
-- Purchase event tickets and manage bookings.
-- Cancel tickets and get status updates.
+Eventio puts the whole flow in one place: **discover → view details → book and pay → get your ticket**, while hosts manage everything from their side.
 
-### 🧑‍💼 Host Features
-- Create and manage events (premium hosts only).
-- Upload event banners, set timings, location, and descriptions.
-- Track ticket bookings and event performance.
+## What a visitor can do
 
-### 🛡️ Admin Panel (Optional)
-- Manage users, events, and reported issues.
+- Browse upcoming events with full details — date, time, location, description and banner
+- Search and filter events to find the right one quickly
+- See event locations on a map (Google Maps / Leaflet)
+- Register and log in securely, including **Google sign-in**
+- Book tickets and pay online through **Stripe**
+- Manage bookings, cancel tickets, and get status updates
+- Like events and get recommendations
 
----
+## What a host can do
 
-## 🛠️ Tech Stack
+- Create and publish events (premium hosts) with banners, timings, location and descriptions
+- Track ticket bookings and see how the event is performing (charts with Recharts)
+- Manage attendees instead of maintaining manual lists
 
-| Tech         | Description                    |
-|--------------|--------------------------------|
-| React.js     | Frontend UI                    |
-| Tailwind CSS | Responsive styling             |
-| Node.js      | Backend server logic           |
-| Express.js   | API routing and middleware     |
-| MongoDB      | NoSQL database                 |
-| Mongoose     | ODM for MongoDB                |
-| Axios        | API calls between frontend/backend |
-| SweetAlert2  | Alert popups for UX feedback   |
-| JWT/Auth     | User authentication (including Google OAuth) |
+## What an admin can do
 
----
+- Manage users, events, and reported issues from an admin panel
 
-## 🔧 Installation & Setup
+## How it is built
 
-1. **Clone the repository**
+Eventio is a **MERN stack** application — MongoDB, Express.js, React.js, Node.js — split into a frontend and a backend that talk through REST APIs.
+
+| Part | Technology | What it does |
+| --- | --- | --- |
+| Frontend (`client/`) | React (Vite), Tailwind CSS, Material UI, Framer Motion | Event browsing, booking flow, dashboards |
+| Payments | Stripe | Secure online ticket payment |
+| Maps | Google Maps API, Leaflet | Showing event locations |
+| Auth | JWT + Google OAuth | Login for visitors and hosts |
+| Backend (`api/`) | Node.js, Express, MongoDB (Mongoose), Multer, bcrypt | APIs, ticket/booking logic, banner uploads, password hashing |
+
+## Project structure
+
+```text
+eventio---find-events-with-ease/
+├── client/   # React frontend (Vite + Tailwind CSS)
+│   └── src/  # Pages and components
+└── api/      # Express backend
+    ├── routes/     # API endpoints
+    ├── models/     # MongoDB models (users, events, bookings)
+    └── middleware/ # Auth and request handling
+```
+
+## Run it locally
+
 ```bash
-git clone ......
-cd eventio
+# Backend
+cd api
+npm install
+node --watch index.js
 
-# For frontend
+# Frontend (in a second terminal)
 cd client
 npm install
+npm run dev
+```
 
-# For backend
-cd ../server
-npm install
+You will need MongoDB and a `.env` file in `api/` with your database connection, JWT secret, Stripe keys, and Google OAuth credentials.
 
-# Frontend
-npm run dev  # or npm start (inside /client)
+## What I built
 
-# Backend
-node --watch index.js  # (inside /server)
+A complete event platform end to end: event discovery with search and categories, visitor and host accounts, Google authentication, ticket booking with Stripe payments, booking management and cancellation, host event management with performance tracking, and an admin panel.
